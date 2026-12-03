@@ -1,0 +1,6 @@
+.scoresheet { border-collapse: collapse; margin: 16px 0; }
+.scoresheet th, .scoresheet td { border: 1px solid var(--border); padding: 4px 8px; text-align: center; }
+.scoresheet .frame { min-width: 56px; }
+.scoresheet .marks { display: flex; justify-content: flex-end; gap: 4px; min-height: 1.5em; }
+.scoresheet .total { min-height: 1.5em; font-weight: bold; }
+.buttons { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
