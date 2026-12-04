@@ -1,7 +1,7 @@
-import { useMemo, useReducer, useState, useEffect } from 'react';
+import { useReducer, useState, useEffect } from 'react';
 import Scoresheet from './Scoresheet.tsx';
 import { pinsLeft, type Roll } from '../../src/scoresheet/scoresheet.ts';
-import {currentPlayer, gameReducer, winners} from "../../src/scoresheet/game.ts";
+import {currentPlayer, gameReducer, winners, randomRoll} from "../../src/scoresheet/game.ts";
 import './App.css';
 
 const pinButtons: Array<Roll> = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
@@ -26,6 +26,63 @@ export default function App(){
   function roll(pins: Roll){
     if(turn !== null) dispatch({type: 'roll', player: turn,pins});
   }
+
+  function rollRandom(){
+    if(left === null)return;
+    roll(randomRoll(left));
+  }
+
+  function startGame(){
+    const names = namesInput.split(',').map((n) => n.trim())
+    .filter((n) => n !== '');
+    if(names.length > 0) dispatch({type: 'newGame', names});
+  }
+
+   return (
+    <main>
+      <h1>Bowling</h1>
+
+      <form onSubmit={(e) => { e.preventDefault(); startGame(); }}>
+        <label>
+          Players (comma separated):{' '}
+          <input value={namesInput} onChange={(e) => setNamesInput(e.target.value)} />
+        </label>
+        <button type="submit">New game</button>
+      </form>
+
+      {game.players.map((p, n) => (
+        <div key={n} className={n === turn ? 'player current' : 'player'}>
+          <Scoresheet lane={n + 1} name={p.name} rolls={p.rolls} />
+          <button
+            disabled={p.rolls.length === 0}
+            onClick={() => dispatch({ type: 'undo', player: n })}
+          >
+            Undo {p.name}
+          </button>
+        </div>
+      ))}
+
+      {player && left !== null && (
+        <>
+          <p>{player.name}: {left} pins standing</p>
+          <div className="buttons">
+            {pinButtons.map((pins) => (
+              <button key={pins} disabled={pins > left} onClick={() => roll(pins)}>
+                {pins}
+              </button>
+            ))}
+            <button onClick={rollRandom}>Random</button>
+          </div>
+        </>
+      )}
+
+      {ultimateWinner.length > 0 && (
+        <p className="winner">
+          {ultimateWinner.length > 1 ? 'Tie: ' : 'Winner: '}{ultimateWinner.join(', ')}
+        </p>
+      )}
+    </main>
+  );
 }
 
 // export default function App() {

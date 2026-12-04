@@ -15,7 +15,7 @@ export type Action =
 | {type: "undo"; player:number}
 | {type: "newGame"; names: Array<string>};
 
-function framesDone(rolls: Array<Roll>): number{
+export function framesDone(rolls: Array<Roll>): number{
     let i = 0;
     for(let frame = 0; frame<9; frame++){
         const first = rolls[i]
@@ -73,4 +73,8 @@ export function gameReducer(game: Game, action: Action): Game{
         case "newGame":
             return {players: action.names.map((name) => ({name, rolls:[]}))};
     }
+}
+
+export function randomRoll(left: number, random: () => number = Math.random): Roll {
+  return Math.floor(random() * (left + 1)) as Roll;
 }
