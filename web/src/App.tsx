@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react';
 import Scoresheet from './Scoresheet.tsx';
-import { pinsLeft } from '../../src/scoresheet/scoresheet.ts';
+import { pinsLeft, type Roll } from '../../src/scoresheet/scoresheet.ts';
 import './App.css';
 
-const pinButtons = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+const pinButtons: Array<Roll> = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
 export default function App() {
-  const [rolls, setRolls] = useState<number[]>([]);   // the ONLY state
+  const [rolls, setRolls] = useState<Array<Roll>>([]);
   const left = useMemo(()=>pinsLeft(rolls), [rolls]);
 
   return (

@@ -5,7 +5,9 @@ export type Frame = {
   total: number | null;
 };
 
-function marksFor(rolls: number[]): string[] {
+export type Roll = 0|1|2|3|4|5|6|7|8|9|10
+
+function marksFor(rolls: Array<Roll>): string[] {
   const marks: string[] = [];
   let standing = 10;
   let firstBall = true;
@@ -29,7 +31,7 @@ function marksFor(rolls: number[]): string[] {
   return marks;
 }
 
-export function sheet(rolls: number[]): Frame[] {
+export function sheet(rolls: Array<Roll>): Frame[] {
   const frames: Frame[] = [];
   let total = 0;
   let i = 0;
@@ -60,7 +62,7 @@ export function sheet(rolls: number[]): Frame[] {
   return frames;
 }
 
-export function pinsLeft(rolls: number[]): number | null {
+export function pinsLeft(rolls: Array<Roll>): number | null {
   let i = 0;
   for (let frame = 0; frame < 9; frame++) {
     const first = rolls[i];
@@ -79,11 +81,11 @@ export function pinsLeft(rolls: number[]): number | null {
   return null;
 }
 
-export function maxScore(rolls: number[]): number {
-  const best = [...rolls];
+export function maxScore(rolls: Array<Roll>): number {
+  const best: Array<Roll> = [...rolls];
   let left = pinsLeft(best);
   while (left !== null) {
-    best.push(left);
+    best.push(left as Roll);
     left = pinsLeft(best);
   }
   return score(best);

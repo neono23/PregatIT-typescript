@@ -1,9 +1,9 @@
-import { sheet, maxScore } from '../../src/scoresheet/scoresheet.ts';
+import { sheet, maxScore, type Roll } from '../../src/scoresheet/scoresheet.ts';
 
 type ScoresheetProps = {
   lane: number;
   name: string;
-  rolls: number[];
+  rolls: Array<Roll>;
 };
 
 export default function Scoresheet({ lane, name, rolls }: ScoresheetProps) {
