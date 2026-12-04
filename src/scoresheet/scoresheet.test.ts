@@ -1,16 +1,18 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { sheet, maxScore, pinsLeft } from "./scoresheet.ts";
+import { sheet, maxScore, pinsLeft, type Roll } from "./scoresheet.ts";
 
-const marks = (rolls: number[]) => sheet(rolls).map((f) => f.marks.join(" "));
-const totals = (rolls: number[]) => sheet(rolls).map((f) => f.total);
-const nineStrikes = [10, 10, 10, 10, 10, 10, 10, 10, 10];
-const game1 = [5,5, 4,5, 8,2, 10, 0,10, 10, 6,2, 10, 4,6, 10,10];
+
+
+const marks = (rolls: Array<Roll>): Array<string> => sheet(rolls).map((f) => f.marks.join(" "));
+const totals = (rolls: Array<Roll>): Array<number | null> => sheet(rolls).map((f) => f.total);
+const nineStrikes: Array<Roll> = [10, 10, 10, 10, 10, 10, 10, 10, 10];
+const game1: Array<Roll> = [5,5, 4,5, 8,2, 10, 0,10, 10, 6,2, 10, 4,6, 10,10];
 
 test("no rolls: ten frames, no marks, no totals", () => {
   assert.equal(sheet([]).length, 10);
-  assert.deepEqual(marks([]), Array(10).fill(""));
-  assert.deepEqual(totals([]), Array(10).fill(null));
+  assert.deepEqual(marks([]), Array<string>(10).fill(""));
+  assert.deepEqual(totals([]), Array<null>(10).fill(null));
 });
 
 test("one roll of 5: one mark, total 5", () => {
