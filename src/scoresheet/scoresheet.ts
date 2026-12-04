@@ -88,5 +88,5 @@ export function maxScore(rolls: Array<Roll>): number {
     best.push(left as Roll);
     left = pinsLeft(best);
   }
-  return score(rolls);
+  return score(best);
 }
