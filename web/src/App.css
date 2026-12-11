@@ -4,3 +4,5 @@
 .scoresheet .marks { display: flex; justify-content: flex-end; gap: 4px; min-height: 1.5em; }
 .scoresheet .total { min-height: 1.5em; font-weight: bold; }
 .buttons { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+.player.current .scoresheet { outline: 2px solid var(--accent); }
+.winner { font-size: 1.5em; font-weight: bold; color: var(--accent); }
