@@ -9,6 +9,7 @@ const pinButtons: Array<Roll> = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 export default function App(){
   const [game, dispatch] = useReducer(gameReducer, {players: []});
   const [namesInput, setNamesInput] = useState('Ana, Tudor');
+  const [autoPlay, setAutoPlay] = useState(false);
 
   const turn = currentPlayer(game);
   const player = turn === null ? undefined : game.players[turn];
@@ -23,9 +24,21 @@ export default function App(){
     document.title = title;
   }, [title]);
 
+  useEffect(() => {
+    if (!autoPlay || turn === null || left === null) return;
+    const timer = setTimeout(() => {
+      dispatch({ type: 'roll', player: turn, pins: randomRoll(left) });
+    }, 0);
+    return () => clearTimeout(timer);
+  }, [autoPlay, turn, left, game]);
+
   function roll(pins: Roll){
     if(turn !== null) dispatch({type: 'roll', player: turn,pins});
   }
+
+  // function simulateGame(){
+  //   for (const action of simulate(game)) dispatch(action);
+  // }
 
   function rollRandom(){
     if(left === null)return;
@@ -36,6 +49,7 @@ export default function App(){
     const names = namesInput.split(',').map((n) => n.trim())
     .filter((n) => n !== '');
     if(names.length > 0) dispatch({type: 'newGame', names});
+    setAutoPlay(false);
   }
 
    return (
@@ -72,6 +86,8 @@ export default function App(){
               </button>
             ))}
             <button onClick={rollRandom}>Random</button>
+            <button onClick={() => setAutoPlay(!autoPlay)}>{autoPlay ? 'Pause' : 'Simulate game'}</button>
+            {/* <button disabled={turn === null} onClick={simulateGame}>Simulate game</button> */}
           </div>
         </>
       )}
@@ -84,34 +100,3 @@ export default function App(){
     </main>
   );
 }
-
-// export default function App() {
-//   const [rolls, setRolls] = useState<Array<Roll>>([]);
-//   const left = useMemo(()=>pinsLeft(rolls), [rolls]);
-
-//   return (
-//     <main>
-//       <h1>Bowling</h1>
-//       <Scoresheet lane={1} name="The cat" rolls={rolls} />
-
-//       <div className="buttons">
-//         {pinButtons.map((pins) => (
-//           <button
-//             key={pins}
-//             disabled={left === null || pins > left}
-//             onClick={() => setRolls([...rolls, pins])}
-//           >
-//             {pins}
-//           </button>
-//         ))}
-//       </div>
-
-//       <button disabled={rolls.length === 0} onClick={() => setRolls(rolls.slice(0, -1))}>
-//         Undo
-//       </button>
-//       <button onClick={() => setRolls([])}>New game</button>
-
-//       {left === null && <p>Game over</p>}
-//     </main>
-//   );
-// }

@@ -78,3 +78,17 @@ export function gameReducer(game: Game, action: Action): Game{
 export function randomRoll(left: number, random: () => number = Math.random): Roll {
   return Math.floor(random() * (left + 1)) as Roll;
 }
+
+export function simulate(game: Game, random: () => number = Math.random): Array<Action> {
+  const actions: Array<Action> = [];
+  let next = game;
+  let turn = currentPlayer(next);
+  while (turn !== null) {
+    const left = pinsLeft(next.players[turn]?.rolls ?? []) ?? 0;
+    const action: Action = { type: "roll", player: turn, pins: randomRoll(left, random) };
+    actions.push(action);
+    next = gameReducer(next, action);
+    turn = currentPlayer(next);
+  }
+  return actions;
+}
