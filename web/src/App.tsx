@@ -1,7 +1,7 @@
 import { useReducer, useState, useEffect } from 'react';
 import Scoresheet from './Scoresheet.tsx';
 import { pinsLeft, type Roll } from '../../src/scoresheet/scoresheet.ts';
-import {currentPlayer, gameReducer, winners, randomRoll} from "../../src/scoresheet/game.ts";
+import {currentPlayer, gameReducer, winners, randomRoll, simulate} from "../../src/scoresheet/game.ts";
 import './App.css';
 
 const pinButtons: Array<Roll> = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
@@ -25,6 +25,10 @@ export default function App(){
 
   function roll(pins: Roll){
     if(turn !== null) dispatch({type: 'roll', player: turn,pins});
+  }
+
+  function simulateGame(){
+    for (const action of simulate(game)) dispatch(action);
   }
 
   function rollRandom(){
@@ -72,6 +76,7 @@ export default function App(){
               </button>
             ))}
             <button onClick={rollRandom}>Random</button>
+            <button disabled={turn === null} onClick={simulateGame}>Simulate game</button>
           </div>
         </>
       )}
