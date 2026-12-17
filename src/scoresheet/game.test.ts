@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { score } from "../bowling/bowling.ts"
 import { sheet, maxScore, pinsLeft, type Roll } from "./scoresheet.ts";
-import { framesDone, currentPlayer, winners, gameReducer, randomRoll, type Game} from "./game.ts"
+import { framesDone, currentPlayer, winners, gameReducer, randomRoll, type Game, simulate} from "./game.ts"
 
 function play(game: Game, rolls: Array<Roll>): Game {
   let next = game;
@@ -67,4 +67,14 @@ test("winners: nobody while playing, all the best on a tie", () => {
   assert.deepEqual(rollsOf(done).map((r) => score(r)), [300, 0]);
   assert.deepEqual(winners(done), ["Ana"]);
   assert.equal(currentPlayer(done), null);
+});
+
+test("simulate plays the rest of the game", () => {
+  const game = newGame(["Ana", "Tudor"]);
+  const done = simulate(game).reduce(gameReducer, game);
+  assert.equal(currentPlayer(done), null);
+
+  const allStrikes = simulate(game, () => 0.999).reduce(gameReducer, game);
+  assert.deepEqual(allStrikes.players.map((p) => score(p.rolls)), [300, 300]);
+  assert.deepEqual(winners(allStrikes), ["Ana", "Tudor"]);
 });
